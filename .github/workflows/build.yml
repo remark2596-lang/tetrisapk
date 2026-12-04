@@ -10,12 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: kivy/buildozer:latest
+      options: --user root
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
 
     - name: Build with Buildozer
       run: |
+        export BUILDOZER_WARN_ON_ROOT=1
         buildozer android debug
 
     - name: Upload APK
