@@ -15,10 +15,13 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Build with Buildozer
+    - name: Fix permissions and Build
       run: |
+        # Даем права на запись
+        chmod -R 777 .
         export BUILDOZER_WARN_ON_ROOT=1
-        buildozer android debug
+        # Запускаем сборку с максимальным логом
+        buildozer -v android debug
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
