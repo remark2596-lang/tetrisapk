@@ -10,18 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: kivy/buildozer:latest
-      options: --user root
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Fix permissions and Build
+    - name: Build with Buildozer
       run: |
-        # Даем права на запись
-        chmod -R 777 .
-        export BUILDOZER_WARN_ON_ROOT=1
-        # Запускаем сборку с максимальным логом
-        buildozer -v android debug
+        buildozer android debug
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
